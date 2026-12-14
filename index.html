@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Project lab · Shourya Rathi</title>
+<style>
+*{box-sizing:border-box}body{background:#090f20;color:#edf4ff;font:17px/1.55 system-ui;margin:5vh auto;padding:0 5%;max-width:1050px}header,nav,footer{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}header,small,footer{font:14px monospace;letter-spacing:1px;color:#67efd2}a{color:inherit}nav{margin:36px 0 24px;justify-content:start}button{font:inherit;color:inherit;cursor:pointer;background:#17243f;border:1px solid #34486c;border-radius:9px;padding:8px 14px}button:hover,button[aria-pressed=true],#next{background:#67efd2;color:#10182b}article{background:#10182b;border:1px solid #253856;border-radius:20px;padding:clamp(16px,4vw,46px)}h1{font-size:clamp(32px,5vw,56px);line-height:1.1;letter-spacing:-.04em;margin:16px 0}p{color:#bac9e6;max-width:66ch}pre{font:16px/1.7 monospace;background:#080f20;color:#93f6df;padding:20px;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:12px;min-height:135px}footer{margin-top:26px}input{accent-color:#67efd2;width:100%}label{color:#bac9e6}
+</style>
+<header>SR &nbsp; / &nbsp; PROJECT LAB<a href="https://github.com/Shourya251206">GitHub ↗</a></header><nav></nav>
+<article><small id="kind"></small><h1></h1><p></p><label id="adjust">Sample size <input type="range" min="1" max="6" value="5"></label><pre aria-live="polite"></pre><footer><button id="next">Next step →</button><a id="source">View source ↗</a></footer></article>
+<script>
+const data={
+rag:['Agentic search','AI_Agentic_RAG','Which record explains a delayed shipment? Follow a sample question across two sources.',['Question → Why is order 42 late?','Fabric sample → Order 42 · held at depot','SharePoint sample → Depot closed for snow','Answer → A snow closure delayed dispatch.']],
+local:['Local translation','code_converter_ollama','See how a folder moves through a local CodeLlama workflow.',['Select folder → maths/\n  add.py   square.py','Choose JavaScript → Ollama / CodeLlama','Preview square.js →\nfunction square(x) { return x * x; }','Download → maths.zip\n  add.js   square.js']],
+ocr:['Document extraction','OCR_doc_intelligence','Follow a fictional purchase order from document to structured fields.',['Purchase order #128\n12 notebooks at $4 each','Read fields → quantity 12 · unit price $4','Review → 12 × $4 = $48','CSV → order,quantity,total\n      128,12,48']],
+code:['Code converter','code_converter','Follow a single file through language detection and translation.',['Input → greet.py\nprint("Hello")','Extension .py → Python\nTarget → JavaScript','Sample output → greet.js\nconsole.log("Hello");']],
+systems:['Log replay','Shourya-s-portfolio','Replay a sequence of writes and deletes. The browser implements the same two operations as titandb.py.'],
+ridge:['Git Ridge','Shourya251206','Change the number of days in a sample commit history. See how the CLI computes the longest streak.']};
+const $=s=>document.querySelector(s);let i=0,key;
+function draw(){const [title,repo,desc,steps]=data[key],n=Number($('input').value);$('h1').textContent=title;$('p').textContent=desc;$('#source').href='https://github.com/Shourya251206/'+repo;$('#adjust').hidden=!!steps;$('#next').hidden=!steps;$('#kind').textContent=steps?'SAMPLE WALKTHROUGH  /  '+(i+1)+' OF '+steps.length+'  ·  NO LIVE MODEL':'INTERACTIVE  /  SAMPLE DATA';let text;
+if(steps){text=steps[i];$('#next').textContent=i===steps.length-1?'Replay ↻':'Next step →'}
+else if(key==='systems'){const log=['put x 1','put y 2','put x 3','delete y','put z 7','delete x'].slice(0,n),state={};for(const line of log){const [op,k,v]=line.split(' ');if(op==='put')state[k]=v;else delete state[k]}text=log.join('\n')+'\n→ '+JSON.stringify(state)}
+else{let a=[1,0,3,5,2,0].slice(0,n),best=0,s=0;for(let x of a){s=x?s+1:0;best=Math.max(best,s)}text=a.map(x=>'·▁▂▃▄▅▆▇█'[x]).join(' ')+'\n'+a.reduce((x,y)=>x+y)+' commits · best streak '+best+' days'}
+$('pre').textContent=text;for(let b of document.querySelectorAll('nav button'))b.setAttribute('aria-pressed',b.id===key)}
+for(const [k,v] of Object.entries(data)){let b=document.createElement('button');b.id=k;b.textContent=v[0];b.onclick=()=>location.hash=k;$('nav').append(b)}
+function load(){key=Object.hasOwn(data,location.hash.slice(1))?location.hash.slice(1):'rag';i=0;draw()}
+onhashchange=load;$('#next').onclick=()=>{i=(i+1)%data[key][3].length;draw()};$('input').oninput=draw;load()
+</script></html>
